@@ -1,0 +1,157 @@
+  <!doctype html>
+  <html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Work / Jobs Landing</title>
+    <meta name="description" content="Вакансії та послуги — швидкий контакт в Telegram." />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- Top bar -->
+    <header class="topbar">
+      <div class="container topbar__inner">
+        <a class="logo" href="#top" data-scroll>
+          <span class="logo__mark"></span>
+          <span class="logo__text" id="brandName">Brand</span>
+        </a>
+
+        <nav class="topnav">
+          <a class="topnav__link" href="#jobs" data-scroll id="navJobs">Вакансії</a>
+          <a class="topnav__link" href="#services" data-scroll id="navServices">Послуги</a>
+          <a class="topnav__link topnav__link--muted" href="#about" data-scroll id="navAbout">Про нас</a>
+        </nav>
+
+        <div class="lang">
+          <button class="lang__btn" type="button" data-lang="uk">UA</button>
+          <button class="lang__btn" type="button" data-lang="ru">RU</button>
+          <button class="lang__btn" type="button" data-lang="en">EN</button>
+          <button class="lang__btn" type="button" data-lang="ka">KA</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <main id="top">
+      <section class="hero">
+        <div class="hero__bg">
+          <div class="hero__blob hero__blob--a"></div>
+          <div class="hero__blob hero__blob--b"></div>
+          <div class="hero__blob hero__blob--c"></div>
+        </div>
+
+        <div class="container hero__inner">
+          <div class="hero__left reveal reveal--left">
+            <h1 class="hero__title" id="heroTitle">...</h1>
+            <p class="hero__subtitle" id="heroSubtitle">...</p>
+
+            <div class="hero__actions">
+              <a class="btn btn--primary" href="#jobs" data-scroll id="heroBtnJobs">Вакансії</a>
+              <a class="btn btn--soft" href="#services" data-scroll id="heroBtnServices">Послуги</a>
+            </div>
+
+            <div class="hero__chips" id="heroChips"></div>
+          </div>
+
+          <div class="hero__right reveal reveal--right">
+            <div class="hero__artWrap">
+              <img id="heroImage" class="hero__art" alt="Hero illustration" />
+            </div>
+          </div>
+        </div>
+      </section>
+    
+      <!-- Jobs -->
+      <section class="section" id="jobs">
+        <div class="container">
+          <div class="section__head center">
+            <h2 class="section__title" id="jobsTitle">Актуальні вакансії</h2>
+            <p class="section__subtitle" id="jobsSubtitle">...</p>
+          </div>
+
+          <div class="cardsGrid" id="jobsGrid"></div>
+        </div>
+      </section>
+
+      <!-- Services -->
+      <section class="section section--alt" id="services">
+        <div class="container">
+          <div class="section__head center">
+            <h2 class="section__title" id="servicesTitle">Наші послуги</h2>
+            <p class="section__subtitle" id="servicesSubtitle">...</p>
+          </div>
+
+          <div class="cardsGrid" id="servicesGrid"></div>
+          <div class="noteBox" id="servicesNote" aria-label="Important note">
+            <div class="noteBox__title" id="noteTitle">...</div>
+            <div class="noteBox__text" id="noteText">...</div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- About (optional blocks) -->
+      <section class="section" id="about">
+        <div class="container">
+          <div class="section__head center">
+            <h2 class="section__title" id="aboutTitle">Про нас</h2>
+            <p class="section__subtitle" id="aboutText">...</p>
+          </div>
+
+          <div class="simpleBlocks" id="blocksGrid"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container footer__inner">
+        <div class="footer__left">
+          <div class="footer__brand">
+            <span class="logo__mark"></span>
+            <span class="logo__text" id="brandNameFooter">Brand</span>
+          </div>
+
+          <div class="footer__contacts">
+            <a class="footer__contact" id="footerPhone" href="#">+00 000 000 00 00</a>
+            <a class="footer__contact" id="footerEmail" href="#">info@example.com</a>
+            <a class="footer__contact" id="footerTelegram" href="#" target="_blank" rel="noreferrer">Telegram</a>
+          </div>
+
+          <div class="footer__note" id="footerNote">...</div>
+        </div>
+
+        <div class="footer__right">
+          <div class="footer__links">
+            <a href="#jobs" data-scroll id="footerLinkJobs">Вакансії</a>
+            <a href="#services" data-scroll id="footerLinkServices">Послуги</a>
+            <a href="#about" data-scroll id="footerLinkAbout">Про нас</a>
+          </div>
+          <div class="footer__copy" id="footerCopy">©</div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Modal (details) -->
+    <div class="modal" id="modal" aria-hidden="true" role="dialog" aria-modal="true">
+      <div class="modal__backdrop" data-modal-close></div>
+      <div class="modal__panel" role="document">
+        <div class="modal__head">
+          <div class="modal__title" id="modalTitle">...</div>
+          <button class="modal__close" type="button" data-modal-close aria-label="Close">✕</button>
+        </div>
+        <div class="modal__body" id="modalBody"></div>
+        <div class="modal__foot">
+          <button class="btn btn--soft" type="button" data-modal-close id="modalCloseBtn">Закрити</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+  </html>
